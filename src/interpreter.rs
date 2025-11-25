@@ -1,17 +1,30 @@
 fn comment_handler(source: &str) -> String {
-    /* Add comment support for # similar to python */
+    /* Add comment support for # similar to python 
+        Also removes empty line*/
 
     let mut output:String = String::new();
     let mut block: Vec<&str>;
+    let mut newline: String;
     let lines: Vec<&str> = source.split("\n").collect();
 
-    for line in lines {
-        if line.contains("#") {
-            block = line.split("#").collect();
-            output += &(String::from(block[0]) + "\n");
+    for current_line in lines {
+
+        // generate newline based on currentline
+        if current_line.contains("#") {
+            block = current_line.split("#").collect();
+            newline = String::from(block[0]);
         } else {
-            output += &(String::from(line) + "\n");
+            newline = String::from(current_line);
         }
+
+        // add newline if it is not empty
+        for character in newline.chars() {
+            if !['\t', ' '].contains(&character) {
+                output += &newline;
+                break;
+            }
+        }      
+
     }
 
     output
