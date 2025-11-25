@@ -5,3 +5,18 @@ edition = "2024"
 
 [dependencies]
 clap = { version = "4.5.52", features = ["derive"] }
+
+[package.metadata.deb]
+maintainer = "Simon Bates <simonbatesinfosec@gmail.com>"
+copyright = "2025, Simon Bates <simonbatesinfosec@gmail.com>"
+license-file = ["LICENSE", "0"]
+extended-description = """\
+brainfuck interpreter written in rust
+"""
+depends = "$auto"
+section = "utility"
+priority = "optional"
+assets = [
+    # target/release path is special, and gets replaced by cargo-deb with the actual target dir path.
+    ["target/release/rustfuck", "usr/bin/", "755"],
+]
