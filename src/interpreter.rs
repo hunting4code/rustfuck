@@ -18,6 +18,7 @@ fn comment_handler(source: &str) -> String {
 }
 
 fn compilebf(source: &str) -> Vec<u8> {
+    /* Converts source code into a u8 array of commands */
 
     let mut output: Vec<u8> = Vec::new();
 
@@ -42,6 +43,7 @@ fn compilebf(source: &str) -> Vec<u8> {
 }
 
 pub fn runbf(raw_code: &str, input: &str) {
+    /* run brainfuck code */
 
     let source = comment_handler(raw_code);
     let input_buffer: Vec<char> = input.chars().collect();
