@@ -141,3 +141,32 @@ pub fn runbf(raw_code: &str, input: &str) {
     println!("{:?}", ram);
 
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::interpreter::{comment_handler, compilebf};
+
+
+    #[test]
+    fn test_commenthandler() {
+
+        let source = "#!/usr/bin/rustfuck\n>>>#comment\n";
+        let result_expected = ">>>";
+        let result_actual = comment_handler(source);
+
+        assert_eq!(result_actual, result_expected);
+
+    }
+
+    #[test]
+    fn test_compilebf() {
+
+        let source = "a><+cv-,1.[]";
+        let result_expected: Vec<u8> = vec![0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08];
+        let result_actual = compilebf(source);
+
+        assert_eq!(result_actual, result_expected);
+
+    }
+
+}
