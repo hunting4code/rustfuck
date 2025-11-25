@@ -158,12 +158,6 @@ pub fn mainloop(raw_code: &str, input: &str) -> Vec<u8> {
 mod tests {
     use crate::interpreter::{self, comment_handler, compilebf};
 
-    struct BFTest {
-        code: String,
-        input: String,
-        result: Vec<u8>,
-    }
-
     #[test]
     fn test_commenthandler() {
 
@@ -189,23 +183,13 @@ mod tests {
     #[test]
     fn test_mainloop() {
 
-        let testcode = vec![
+        
+        let code: &str = "+>->[+]>+++[->+<]>>++[>+<[-]]>>,>+[+]>,";
+        let input: &str = "!";
+        let result_expected: Vec<u8> = vec![0x01, 0xff, 0x00, 0x00, 0x03, 0x00, 0x01, 0x21, 0x00, 0x00];
 
-            BFTest{
-                code: String::from("+>->[+]>+++[->+<]>>++[>+<[-]]>>,>+[+]>,"),
-                input: String::from("!"),
-                result: vec![0x01, 0xff, 0x00, 0x00, 0x03, 0x00, 0x01, 0x21, 0x00, 0x00],
-            },
-
-        ];
-        let mut result: Vec<u8>;
-
-        for test in testcode {
-            
-            result = interpreter::mainloop(&test.code, &test.input);
-            assert_eq!(result, test.result);
-
-        }
+        let result_actual = interpreter::mainloop(code, input);
+        assert_eq!(result_actual, result_expected);
 
     }
 
