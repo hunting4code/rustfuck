@@ -18,51 +18,6 @@ fn comment_handler(source: &str) -> String {
 
 }
 
-fn debug_printram(content: &Vec<u8>, target_index: &usize) {
-    let mut index = 0;
-    while index < content.len() {
-        if &index == target_index {
-            print!("[{}] ", content[index]);
-        } else {
-            print!("{} ", content[index]);
-        }
-
-        index += 1
-    }
-
-    print!("\n");
-}
-
-fn debug_printinst(content: &Vec<u8>, target_index: &usize) {
-    let mut index = 0;
-    let mut item: char;
-
-    while index < content.len() {
-
-        match content[index] {
-            0x01=>item='>',
-            0x02=>item='<',
-            0x03=>item='+',
-            0x04=>item='-',
-            0x05=>item=',',
-            0x06=>item='.',
-            0x07=>item='[',
-            0x08=>item=']',
-            _=>{item='#'}
-        }
-
-        if &index == target_index {
-            print!("'{}' ", item);
-        } else {
-            print!("{} ", item);
-        }
-
-        index += 1
-    }
-
-    print!("\n");
-}
-
 fn compilebf(source: &str) -> Vec<u8> {
     
     let mut output: Vec<u8> = Vec::new();
