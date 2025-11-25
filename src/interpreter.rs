@@ -163,8 +163,8 @@ mod tests {
     #[test]
     fn test_commenthandler() {
 
-        let source = "#!/usr/bin/rustfuck\n>>>#comment\n";
-        let result_expected = ">>>";
+        let source = "#!/usr/bin/rustfuck\n> >>#comment\n\n  \n\t\n";
+        let result_expected = "> >>";
         let result_actual = comment_handler(source);
 
         assert_eq!(result_actual, result_expected);
