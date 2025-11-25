@@ -55,7 +55,7 @@ fn compilebf(source: &str) -> Vec<u8> {
 
 }
 
-pub fn runbf(raw_code: &str, input: &str) {
+pub fn mainloop(raw_code: &str, input: &str) -> Vec<u8> {
     /* run brainfuck code */
 
     let source = comment_handler(raw_code);
@@ -100,10 +100,6 @@ pub fn runbf(raw_code: &str, input: &str) {
                 }
             },
             0x05=>{
-                print!("{}", ram[ptr_ram] as char)
-            },
-
-            0x06=>{
                 if ptr_input < input_buffer.len(){
                     ram[ptr_ram] = input_buffer[ptr_input] as u8;
                     ptr_input += 1;
@@ -111,6 +107,9 @@ pub fn runbf(raw_code: &str, input: &str) {
                 else {
                     ram[ptr_ram] = 0;
                 }
+            },
+            0x06=>{
+                print!("{}", ram[ptr_ram] as char)
             },
             0x07=>{
                 if ram[ptr_ram] == 0 {
@@ -151,14 +150,19 @@ pub fn runbf(raw_code: &str, input: &str) {
 
     }
 
-    println!("{:?}", ram);
+    ram
 
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::interpreter::{comment_handler, compilebf};
+    use crate::interpreter::{self, comment_handler, compilebf};
 
+    struct BFTest {
+        code: String,
+        input: String,
+        result: Vec<u8>,
+    }
 
     #[test]
     fn test_commenthandler() {
@@ -179,6 +183,29 @@ mod tests {
         let result_actual = compilebf(source);
 
         assert_eq!(result_actual, result_expected);
+
+    }
+
+    #[test]
+    fn test_mainloop() {
+
+        let testcode = vec![
+
+            BFTest{
+                code: String::from("+>->[+]>+++[->+<]>>++[>+<[-]]>>,>+[+]>,"),
+                input: String::from("!"),
+                result: vec![0x01, 0xff, 0x00, 0x00, 0x03, 0x00, 0x01, 0x21, 0x00, 0x00],
+            },
+
+        ];
+        let mut result: Vec<u8>;
+
+        for test in testcode {
+            
+            result = interpreter::mainloop(&test.code, &test.input);
+            assert_eq!(result, test.result);
+
+        }
 
     }
 

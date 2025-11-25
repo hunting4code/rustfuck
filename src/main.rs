@@ -28,7 +28,7 @@ fn main() {
             .expect(&format!("unable to read {}", args[1]));
         }
 
-        interpreter::runbf(&source, &input);
+        interpreter::mainloop(&source, &input);
     }
     else {
         help();
