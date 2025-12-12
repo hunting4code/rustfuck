@@ -1,2 +1,4 @@
 /target
 DEV_*
+/pkg
+*.tar.zst
